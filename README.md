@@ -88,3 +88,7 @@ so importing it never restyles the rest of your app.
 ## License
 
 MIT © Vijay
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).

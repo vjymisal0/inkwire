@@ -1,6 +1,7 @@
 {
   "name": "inkwire",
   "version": "0.1.2",
+  "funding": "https://github.com/sponsors/vjymisal0",
   "description": "Hand-drawn text annotations, animated circuit/system maps, tilt cards and step players for React.",
   "license": "MIT",
   "author": "Vijay <vijay.looprai@gmail.com>",
