@@ -18,5 +18,10 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "author": {
+    "name": "Vijay Misal",
+    "email": "misalvijay153@gmail.com",
+    "url": "https://github.com/vjymisal0"
   }
 }

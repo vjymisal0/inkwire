@@ -7,7 +7,11 @@
   ],
   "description": "Hand-drawn text annotations, animated circuit/system maps, tilt cards and step players for React.",
   "license": "MIT",
-  "author": "Vijay <vijay.looprai@gmail.com>",
+  "author": {
+    "name": "Vijay Misal",
+    "email": "misalvijay153@gmail.com",
+    "url": "https://github.com/vjymisal0"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vjymisal0/inkwire.git",
