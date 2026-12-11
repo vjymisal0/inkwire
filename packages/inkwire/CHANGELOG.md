@@ -1,5 +1,11 @@
 # inkwire
 
+## 0.1.3
+
+### Patch Changes
+
+- 15dfe80: Add a GitHub Sponsors link to the package metadata and README.
+
 ## 0.1.2
 
 ### Patch Changes
