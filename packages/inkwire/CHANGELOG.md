@@ -1,5 +1,11 @@
 # inkwire
 
+## 0.1.4
+
+### Patch Changes
+
+- 9098990: Add Buy Me a Coffee as a second funding option.
+
 ## 0.1.3
 
 ### Patch Changes
