@@ -1,5 +1,10 @@
 # inkwire
 
+[![npm version](https://img.shields.io/npm/v/inkwire.svg)](https://www.npmjs.com/package/inkwire)
+[![npm downloads](https://img.shields.io/npm/dm/inkwire.svg)](https://www.npmjs.com/package/inkwire)
+[![CI](https://github.com/vjymisal0/inkwire/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/inkwire/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Animated React components that look hand-drawn and wired up.** Includes hand-drawn annotations, live system maps,
 uptime bars, sparklines, terminals, and text that types, scrambles and counts.
 It ships as one CSS file and needs no Tailwind.
