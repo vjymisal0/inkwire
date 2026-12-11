@@ -1,5 +1,11 @@
 # inkwire
 
+## 0.1.5
+
+### Patch Changes
+
+- 1ca08ec: Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0).
+
 ## 0.1.4
 
 ### Patch Changes
