@@ -16,7 +16,8 @@
       "esbuild": "^0.28.2",
       "undici": "^8.12.2",
       "vite": "^8.3.3",
-      "launch-editor": "^2.14.2"
+      "launch-editor": "^2.14.2",
+      "semver": "^7.8.6"
     }
   },
   "engines": {
