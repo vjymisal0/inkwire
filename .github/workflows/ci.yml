@@ -7,11 +7,36 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
+
+  # Vitest 5 needs Node 22+, so the minimum supported runtime (engines >=18)
+  # gets a smoke test of the packed package instead of the full suite.
+  node18-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter inkwire build
+      - name: Pack
+        run: |
+          mkdir -p "$RUNNER_TEMP/package-artifact"
+          cd packages/inkwire && pnpm pack --pack-destination "$RUNNER_TEMP/package-artifact"
+      - uses: actions/setup-node@v5
+        with: { node-version: 18 }
+      - name: Install and load on Node 18
+        run: |
+          mkdir -p "$RUNNER_TEMP/package-consumer"
+          cd "$RUNNER_TEMP/package-consumer"
+          npm init -y
+          npm install "$RUNNER_TEMP/package-artifact"/*.tgz react@18 react-dom@18
+          node --input-type=module -e "const m = await import('inkwire'); if (!Object.keys(m).length) process.exit(1)"
