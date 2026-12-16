@@ -92,7 +92,7 @@ so importing it never restyles the rest of your app.
 
 ## License
 
-MIT © Vijay
+MIT
 
 ## Support
 
