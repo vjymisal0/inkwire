@@ -1,5 +1,11 @@
 # inkwire
 
+## 0.1.6
+
+### Patch Changes
+
+- 2895273: Ship CHANGELOG.md in the npm package.
+
 ## 0.1.5
 
 ### Patch Changes
