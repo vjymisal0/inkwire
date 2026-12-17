@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "framer-motion": "^14.0.0",
+    "framer-motion": "^15.0.2",
     "inkwire": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
