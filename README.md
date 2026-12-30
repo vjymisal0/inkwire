@@ -9,7 +9,7 @@
 uptime bars, sparklines, terminals, and text that types, scrambles and counts.
 It ships as one CSS file and needs no Tailwind.
 
-[Live demo & docs](https://vjymisal0.github.io/inkwire/) · [npm](https://www.npmjs.com/package/inkwire) · [GitHub](https://github.com/vjymisal0/inkwire)
+[Website & docs](https://inkwire.vijaymisal.tech) · [Component gallery](https://vjymisal0.github.io/inkwire/) · [npm](https://www.npmjs.com/package/inkwire) · [GitHub](https://github.com/vjymisal0/inkwire)
 
 ## Install
 
@@ -87,8 +87,8 @@ Every component respects `prefers-reduced-motion`. Full props and live examples 
 }
 ```
 
-Dark mode follows a `.dark` class or `data-theme="dark"` on any ancestor. The stylesheet has no global reset,
-so importing it never restyles the rest of your app.
+Dark mode follows a `.dark` class or `data-theme="dark"` on any ancestor. The stylesheet has no global reset.
+It does contain Tailwind utility classes such as `.flex` and `.border`, all in cascade layers, so your own unlayered rules win.
 
 ## License
 

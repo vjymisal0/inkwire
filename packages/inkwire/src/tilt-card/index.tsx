@@ -11,6 +11,7 @@ export function TiltCard({
   max = 6,
   className = '',
   children,
+  style,
   ...rest
 }: TiltCardProps) {
   const reduceMotion = useReducedMotion()
@@ -34,7 +35,7 @@ export function TiltCard({
       {...rest}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      style={{ rotateX, rotateY, transformPerspective: 900 }}
+      style={{ ...style, rotateX, rotateY, transformPerspective: 900 }}
       className={`will-change-transform ${className}`}
     >
       {children}

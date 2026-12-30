@@ -35,8 +35,9 @@ export function Sparkline({
   const reduce = useReducedMotion();
   const id = useId().replace(/:/g, "");
   const pad = strokeWidth + 3;
-  const lo = min ?? Math.min(...data);
-  const hi = max ?? Math.max(...data);
+  // Not Math.min(...data): spreading a very long series overflows the call stack.
+  const lo = min ?? data.reduce((a, b) => Math.min(a, b), Infinity);
+  const hi = max ?? data.reduce((a, b) => Math.max(a, b), -Infinity);
   const span = hi - lo || 1;
   const points = data.map((v, i) => [
     pad + (i / Math.max(1, data.length - 1)) * (width - pad * 2),
@@ -54,22 +55,25 @@ export function Sparkline({
           <stop offset="100%" stopColor={color} stopOpacity={0} />
         </linearGradient>
       </defs>
-      {fill && <motion.path d={area} fill={`url(#spark-${id})`} animate={{ d: area }} transition={{ duration: reduce ? 0 : 0.45 }} />}
-      <motion.path
-        d={line}
-        fill="none"
-        stroke={color}
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={reduce ? false : { pathLength: 0 }}
-        animate={{ pathLength: 1, d: line }}
-        transition={{ pathLength: { duration: 1.1, ease: "easeOut" }, d: { duration: reduce ? 0 : 0.45 } }}
-      />
+      {fill && last && <motion.path d={area} fill={`url(#spark-${id})`} animate={{ d: area }} transition={{ duration: reduce ? 0 : 0.45 }} />}
+      {last && (
+        <motion.path
+          d={line}
+          fill="none"
+          stroke={color}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={reduce ? false : { pathLength: 0 }}
+          animate={{ pathLength: 1, d: line }}
+          transition={{ pathLength: { duration: 1.1, ease: "easeOut" }, d: { duration: reduce ? 0 : 0.45 } }}
+        />
+      )}
       {showLast && last && (
         <g>
           <circle cx={last[0]} cy={last[1]} r={2.75} fill={color} />
-          {!reduce && <circle cx={last[0]} cy={last[1]} r={2.75} fill={color} className="iw-ping" style={{ transformOrigin: `${last[0]}px ${last[1]}px` }} />}
+          {/* Always rendered, so server and browser markup match. The stylesheet stops it under reduced motion. */}
+          <circle cx={last[0]} cy={last[1]} r={2.75} fill={color} className="iw-ping" style={{ transformOrigin: `${last[0]}px ${last[1]}px` }} />
         </g>
       )}
     </svg>

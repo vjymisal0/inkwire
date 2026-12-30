@@ -47,7 +47,7 @@ export function UptimeBar({ days, height = 32, className }: UptimeBarProps) {
             initial={reduce ? false : { scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: reduce ? 0 : i * 0.012, duration: 0.3 }}
+            transition={{ delay: reduce ? 0 : i * 0.012, duration: reduce ? 0 : 0.3 }}
             onMouseEnter={() => setHover(i)}
             aria-label={`${day.label ?? `Day ${i + 1}`}: ${day.status}`}
           />

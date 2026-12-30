@@ -32,6 +32,8 @@ export function NumberTicker({
   const reduce = useReducedMotion();
   const [ref, inView] = useInViewOnce<HTMLSpanElement>();
   const current = useRef(from);
+  // React writes this text only on the first render; the effect below owns it afterwards.
+  const start = useRef(from);
   const format = (n: number) =>
     prefix + n.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
 
@@ -57,7 +59,7 @@ export function NumberTicker({
 
   return (
     <span ref={ref} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
-      {format(from)}
+      {format(start.current)}
     </span>
   );
 }

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 export interface RevealProps {
   children: ReactNode;
-  /** Direction the content travels in from. */
+  /** Direction the content moves: "up" starts below and rises into place. */
   from?: "up" | "down" | "left" | "right" | "none";
   /** Distance travelled, in px. */
   distance?: number;
@@ -39,7 +39,7 @@ export function Reveal({
       initial={reduce ? false : { opacity: 0, x: dx * distance, y: dy * distance, filter: blur ? "blur(8px)" : "blur(0px)" }}
       whileInView={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
       viewport={{ once: !repeat, amount: 0.3 }}
-      transition={{ duration, delay, ease: [0.22, 0.61, 0.36, 1] }}
+      transition={reduce ? { duration: 0 } : { duration, delay, ease: [0.22, 0.61, 0.36, 1] }}
     >
       {children}
     </motion.div>
