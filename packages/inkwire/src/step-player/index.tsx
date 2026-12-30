@@ -33,14 +33,17 @@ export interface StepPlayerProps {
 
 export function StepPlayer({ steps, name, stepDuration = 2200, className }: StepPlayerProps) {
   const reduceMotion = useReducedMotion()
-  const [current, setCurrent] = useState(0)
+  const [index, setCurrent] = useState(0)
+  // The list can get shorter after a step was picked.
+  const current = Math.max(0, Math.min(steps.length - 1, index))
+  const active = steps[current]
   const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     if (!playing) return
     const t = setTimeout(() => {
       if (current >= steps.length - 1) setPlaying(false)
-      else setCurrent((c) => c + 1)
+      else setCurrent(current + 1)
     }, stepDuration)
     return () => clearTimeout(t)
   }, [playing, current, steps.length, stepDuration])
@@ -78,7 +81,7 @@ export function StepPlayer({ steps, name, stepDuration = 2200, className }: Step
       <div className="mt-4 rounded-lg border border-border bg-background/60 p-3">
         <div className="mb-2 flex items-center justify-between gap-2">
           <span className="font-mono text-[10px] text-muted-foreground">
-            step {current + 1}/{steps.length}
+            step {active ? current + 1 : 0}/{steps.length}
           </span>
           <div className="flex items-center gap-1">
             <button type="button" onClick={() => jump(current - 1)} disabled={current === 0} aria-label="Previous step" className="rounded p-1 text-muted-foreground hover:text-primary disabled:opacity-30">
@@ -87,7 +90,7 @@ export function StepPlayer({ steps, name, stepDuration = 2200, className }: Step
             <button type="button" onClick={toggle} aria-label={playing ? 'Pause' : 'Play'} className="rounded-full bg-primary/10 p-1.5 text-primary hover:bg-primary/20">
               {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
             </button>
-            <button type="button" onClick={() => jump(current + 1)} disabled={current === steps.length - 1} aria-label="Next step" className="rounded p-1 text-muted-foreground hover:text-primary disabled:opacity-30">
+            <button type="button" onClick={() => jump(current + 1)} disabled={current >= steps.length - 1} aria-label="Next step" className="rounded p-1 text-muted-foreground hover:text-primary disabled:opacity-30">
               <SkipForward className="h-3 w-3" />
             </button>
           </div>
@@ -96,7 +99,7 @@ export function StepPlayer({ steps, name, stepDuration = 2200, className }: Step
         <div className="mb-2 h-0.5 overflow-hidden rounded-full bg-border">
           <motion.div
             className="h-full bg-primary"
-            animate={{ width: `${((current + 1) / steps.length) * 100}%` }}
+            animate={{ width: `${active ? ((current + 1) / steps.length) * 100 : 0}%` }}
             transition={{ duration: reduceMotion ? 0 : 0.4, ease: 'easeOut' }}
           />
         </div>
@@ -111,7 +114,7 @@ export function StepPlayer({ steps, name, stepDuration = 2200, className }: Step
             className="text-xs leading-relaxed text-muted-foreground"
             aria-live="polite"
           >
-            <span className="font-medium text-foreground">{steps[current].label}:</span> {steps[current].detail}
+            {active && <><span className="font-medium text-foreground">{active.label}:</span> {active.detail}</>}
           </motion.p>
         </AnimatePresence>
       </div>

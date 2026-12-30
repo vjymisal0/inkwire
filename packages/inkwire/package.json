@@ -17,6 +17,7 @@
     "url": "git+https://github.com/vjymisal0/inkwire.git",
     "directory": "packages/inkwire"
   },
+  "homepage": "https://inkwire.vijaymisal.tech",
   "keywords": [
     "react",
     "ui",

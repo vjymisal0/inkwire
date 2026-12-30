@@ -46,6 +46,9 @@ export function Terminal({
   const [lineIndex, setLineIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const done = lineIndex >= items.length;
+  const line = items[lineIndex];
+  const lineText = line?.text ?? "";
+  const lineType = line?.type;
 
   useEffect(() => {
     if (!inView || reduce) return;
@@ -57,17 +60,16 @@ export function Terminal({
       }, 2400);
       return () => clearTimeout(t);
     }
-    const line = items[lineIndex]!;
-    if (line.type === "output" || charIndex >= line.text.length) {
+    if (lineType === "output" || charIndex >= lineText.length) {
       const t = setTimeout(() => {
         setLineIndex((i) => i + 1);
         setCharIndex(0);
-      }, line.type === "output" ? lineDelay / 2 : lineDelay);
+      }, lineType === "output" ? lineDelay / 2 : lineDelay);
       return () => clearTimeout(t);
     }
     const t = setTimeout(() => setCharIndex((c) => c + 1), typeSpeed);
     return () => clearTimeout(t);
-  }, [inView, reduce, done, loop, lineIndex, charIndex, items, lineDelay, typeSpeed]);
+  }, [inView, reduce, done, loop, lineIndex, charIndex, lineText, lineType, lineDelay, typeSpeed]);
 
   const visible = reduce ? items : items.slice(0, lineIndex + 1);
 
