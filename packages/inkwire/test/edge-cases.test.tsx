@@ -1,6 +1,6 @@
 import { act, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { CircuitBoard, CircuitNode, NumberTicker, Sparkline, StepPlayer, Terminal, TiltCard } from "../src";
+import { CircuitBoard, CircuitNode, CircuitTrace, NumberTicker, Sparkline, StepPlayer, Terminal, TiltCard } from "../src";
 
 beforeAll(() => {
   window.matchMedia ??= ((query: string) => ({
@@ -102,6 +102,11 @@ describe("Circuit components", () => {
   it("CircuitBoard gives active nodes a valid glow", () => {
     const { container } = render(<CircuitBoard nodes={nodes} connections={[]} />);
     expect(glow(container)).toHaveLength(1);
+  });
+
+  it("sizes the pulse filter from the drawing, so straight wires keep their pulse", () => {
+    const { container } = render(<><CircuitBoard nodes={nodes} connections={[]} /><CircuitTrace path="M0 20 H200" /></>);
+    expect([...container.querySelectorAll("filter")].map((f) => f.getAttribute("filterUnits"))).toEqual(["userSpaceOnUse", "userSpaceOnUse"]);
   });
 
   it("CircuitNode glows with its default colour", () => {

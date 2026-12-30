@@ -189,7 +189,8 @@ function CircuitBoard({
       >
         <defs>
           {/* Glow filter for the pulse effect */}
-          <filter id={`glow-${uid}`} x="-50%" y="-50%" width="200%" height="200%">
+          {/* userSpaceOnUse, because a straight wire has a box with no height or width, and a filter sized from that box hides it. */}
+          <filter id={`glow-${uid}`} filterUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="3" result="coloredBlur" />
             <feMerge>
               <feMergeNode in="coloredBlur" />
@@ -335,7 +336,7 @@ function CircuitBoard({
               transition={
                 node.status === "processing" && !reduce
                   ? { duration: 1.5, repeat: Infinity }
-                  : {}
+                  : reduceValues ? { duration: 0 } : {}
               }
             />
 
@@ -586,7 +587,8 @@ function CircuitTrace({
   return (
     <svg ref={ref} className="absolute inset-0 overflow-visible pointer-events-none">
       <defs>
-        <filter id={`traceGlow-${uid}`} x="-50%" y="-50%" width="200%" height="200%">
+        {/* userSpaceOnUse, because a straight wire has a box with no height or width, and a filter sized from that box hides it. */}
+        <filter id={`traceGlow-${uid}`} filterUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="3" result="coloredBlur" />
           <feMerge>
             <feMergeNode in="coloredBlur" />
