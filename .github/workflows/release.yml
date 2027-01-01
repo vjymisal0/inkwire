@@ -22,7 +22,7 @@ jobs:
       # Opens a "Version Packages" PR; when that PR is merged, publishes to npm
       # through trusted publishing (GitHub OIDC, npm 11 on Node 24). No NPM_TOKEN.
       - id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           publish: bash .github/scripts/publish.sh
         env:
